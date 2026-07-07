@@ -1,0 +1,648 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Newsreader", "Lora", "Charter", "New York", Georgia, serif;
+  --font-sans: "Inter", "Söhne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+  
+  --color-ink: #0E0D11;        /* slightly deeper warm near-black for richer neon contrast */
+  --color-ink-raised: #151419; /* slightly darker raised surface */
+  --color-paper: #FAF8F4;      /* off-white */
+  --color-paper-muted: #A39E95;/* slightly better contrast muted text */
+  --color-accent: #8FA283;     /* brighter neon forest sage green for highlights */
+  --color-hairline: rgba(250, 248, 244, 0.08);
+}
+
+:root {
+  --color-ink: #0E0D11;
+  --color-ink-raised: #151419;
+  --color-paper: #FAF8F4;
+  --color-paper-muted: #A39E95;
+  --color-accent: #8FA283;
+  --color-hairline: rgba(250, 248, 244, 0.08);
+
+  --font-display: 'Newsreader', 'Lora', 'Charter', 'New York', Georgia, serif;
+  --font-body: 'Inter', 'Söhne', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  --scale-ratio: 1.333;
+  --space-unit: 8px;
+  --max-line: 70ch;
+  
+  /* Advanced design system variables */
+  --neon-emerald: #51D0A1;
+  --neon-jade: #8FA283;
+  --neon-sky: #4ECBEB;
+  --neon-purple: #9D75F0;
+}
+
+html {
+  background-color: #02040a;
+}
+
+body {
+  background-color: transparent;
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar to keep layout premium */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(143, 162, 131, 0.2);
+  border-radius: 3px;
+  border: 1px solid rgba(250, 248, 244, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(143, 162, 131, 0.4);
+}
+
+/* Keyboard focus styling */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Base custom classes to match visual hierarchy and editorial design */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  text-shadow: 0 0 10px rgba(143, 162, 131, 0.2);
+}
+
+.text-display {
+  font-family: var(--font-display);
+}
+
+.max-measure {
+  max-width: var(--max-line);
+}
+
+/* Frosted Glassmorphism Panels */
+.glass-panel {
+  background: rgba(21, 20, 25, 0.78); /* High contrast opaque base for flawless reading */
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid rgba(250, 248, 244, 0.09);
+  border-radius: 24px; /* Fluid roundness for premium feel */
+  box-shadow: 
+    inset 0 1.5px 2px rgba(250, 248, 244, 0.12), /* Reflective upper highlight */
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2),
+    0 20px 50px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* Interactive Glassmorphism with Claymorphic shadows & Neon active glows */
+.glass-interactive {
+  position: relative;
+  overflow: hidden;
+  background: rgba(21, 20, 25, 0.72); /* Enhanced reading background contrast */
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(250, 248, 244, 0.08);
+  border-radius: 20px; /* Fluid roundness matching design system */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    inset 0 1.5px 2px rgba(250, 248, 244, 0.09),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.5),
+    0 8px 32px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* Sophisticated animated liquid-glass light play overlay */
+.glass-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(81, 208, 161, 0.05) 50%,
+    rgba(157, 117, 240, 0.04) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 250% 250%;
+  background-position: 0% 0%;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+}
+
+.glass-interactive:hover::after {
+  opacity: 1;
+  animation: glass-liquid-glow 6s ease infinite alternate;
+}
+
+@keyframes glass-liquid-glow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 50% 0%;
+  }
+}
+
+.glass-interactive:hover {
+  background: rgba(25, 24, 30, 0.85); /* Slightly brighter and more solid for readability */
+  border-color: rgba(81, 208, 161, 0.4);
+  transform: translateY(-5px);
+  box-shadow: 
+    inset 0 1.5px 2.5px rgba(81, 208, 161, 0.3), /* Aurora emerald reflective glow */
+    0 0 35px rgba(81, 208, 161, 0.12), /* Subtle bloom */
+    0 24px 48px -12px rgba(0, 0, 0, 0.8);
+}
+
+/* Interactive Parallax depth and content layer elevation within the cards */
+.glass-interactive > * {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D Perspective Tilt on Desktop Hover */
+@media (min-width: 1024px) {
+  .glass-interactive {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: 
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .glass-interactive:hover {
+    transform: perspective(1000px) rotateX(6deg) rotateY(-3deg) translateY(-8px) translateZ(10px);
+    background: rgba(25, 24, 30, 0.88);
+    border-color: rgba(81, 208, 161, 0.4);
+    box-shadow: 
+      inset 0 1.5px 3px rgba(255, 255, 255, 0.15),
+      inset 0 -1.5px 3px rgba(0, 0, 0, 0.6),
+      0 0 45px rgba(81, 208, 161, 0.16),
+      0 32px 64px -16px rgba(0, 0, 0, 0.9);
+  }
+
+  .glass-interactive > * {
+    transform: translateZ(15px);
+  }
+}
+
+/* Claymorphic tactile feel buttons */
+.clay-button {
+  position: relative;
+  background: rgba(250, 248, 244, 0.96);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  border-radius: 9999px; /* Pill shape for ultra-modern fluid look */
+  border: 1px solid rgba(250, 248, 244, 0.15);
+  box-shadow: 
+    inset 0 2px 0px rgba(250, 248, 244, 0.6),
+    inset 0 -3px 0px rgba(22, 21, 26, 0.2),
+    0 10px 28px -6px rgba(143, 162, 131, 0.28);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-button:hover {
+  background: #ffffff;
+  color: var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: 
+    inset 0 2px 0px rgba(250, 248, 244, 0.7),
+    inset 0 -3px 0px rgba(143, 162, 131, 0.15),
+    0 16px 40px -8px rgba(143, 162, 131, 0.5);
+}
+
+.clay-button:active {
+  transform: translateY(1px);
+  box-shadow: 
+    inset 0 1px 3px rgba(0, 0, 0, 0.3),
+    0 6px 16px -4px rgba(143, 162, 131, 0.25);
+}
+
+/* Glassmorphic/Claymorphic tactile hybrid button */
+.clay-button-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(21, 20, 25, 0.72);
+  color: #FAF8F4;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  border-radius: 9999px; /* Pill shape for ultra-modern fluid look */
+  border: 1px solid rgba(250, 248, 244, 0.08);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: 
+    inset 0 1.5px 2px rgba(250, 248, 244, 0.09),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.5),
+    0 8px 32px -4px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.clay-button-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(81, 208, 161, 0.05) 50%,
+    rgba(157, 117, 240, 0.04) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 250% 250%;
+  background-position: 0% 0%;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+}
+
+.clay-button-glass:hover::after {
+  opacity: 1;
+  animation: glass-liquid-glow 6s ease infinite alternate;
+}
+
+.clay-button-glass:hover {
+  background: rgba(25, 24, 30, 0.85);
+  border-color: rgba(81, 208, 161, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.15),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(81, 208, 161, 0.16),
+    0 16px 40px -8px rgba(0, 0, 0, 0.8);
+}
+
+.clay-button-glass:active {
+  transform: translateY(1px);
+  box-shadow: 
+    inset 0 1px 3px rgba(0, 0, 0, 0.3),
+    0 4px 12px -3px rgba(0, 0, 0, 0.5);
+}
+
+.clay-button-glass > * {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Claymorphic layout block */
+.clay-panel-dark {
+  background: rgba(21, 20, 25, 0.85); /* Readability protection */
+  border: 1px solid rgba(250, 248, 244, 0.08);
+  border-radius: 24px; /* Unified with cards */
+  box-shadow:
+    inset 0 1.5px 2px rgba(250, 248, 244, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5),
+    0 20px 50px -10px rgba(0, 0, 0, 0.75);
+}
+
+/* Neon Glow Accents */
+.neon-glow-emerald {
+  box-shadow: 0 0 20px rgba(81, 208, 161, 0.2);
+}
+
+.neon-glow-sage {
+  box-shadow: 0 0 20px rgba(143, 162, 131, 0.15);
+}
+
+.neon-text-sage {
+  color: var(--color-accent);
+  text-shadow: 0 0 12px rgba(143, 162, 131, 0.3);
+}
+
+/* Ambient Floating Background Glow Fields */
+.ambient-glow-field {
+  position: absolute;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  filter: blur(160px);
+  opacity: 0.04; /* Fainter, more elegant background glow for quiet luxury */
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+/* --- Aurora Space Background --- */
+.aurora-space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 140, 255, 0.10), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(130, 70, 255, 0.12), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(0, 220, 255, 0.08), transparent 32%),
+    linear-gradient(180deg, #02040a 0%, #030712 45%, #02050d 100%);
+}
+
+.aurora-space-bg::before,
+.aurora-space-bg::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(60px);
+  opacity: 0.8;
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+
+.aurora-space-bg::before {
+  background:
+    radial-gradient(40% 60% at 20% 40%, rgba(0, 183, 255, 0.22), transparent 60%),
+    radial-gradient(35% 55% at 70% 30%, rgba(111, 76, 255, 0.18), transparent 60%),
+    radial-gradient(45% 65% at 60% 70%, rgba(0, 255, 224, 0.16), transparent 65%);
+}
+
+.aurora-space-bg::after {
+  background:
+    radial-gradient(35% 55% at 30% 70%, rgba(0, 132, 255, 0.12), transparent 60%),
+    radial-gradient(45% 60% at 75% 55%, rgba(0, 229, 255, 0.10), transparent 62%),
+    radial-gradient(30% 50% at 55% 20%, rgba(81, 108, 255, 0.14), transparent 58%);
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+  opacity: 0.65;
+}
+
+#auroraSpaceCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.95;
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.02) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.07) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(-1.5%, 2%, 0) scale(1.03) rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-space-bg::before,
+  .aurora-space-bg::after {
+    animation: none;
+  }
+}
+
+
+@keyframes floatAmbientOne {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8vw, 6vh) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes floatAmbientTwo {
+  0% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-6vw, -8vh) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1.05); }
+}
+
+.ambient-one {
+  background: radial-gradient(circle, var(--neon-emerald) 0%, transparent 75%);
+  top: -10%;
+  left: 10%;
+  animation: floatAmbientOne 28s infinite ease-in-out;
+}
+
+.ambient-two {
+  background: radial-gradient(circle, var(--neon-purple) 0%, transparent 75%);
+  bottom: 10%;
+  right: 5%;
+  animation: floatAmbientTwo 34s infinite ease-in-out;
+}
+
+.ambient-three {
+  background: radial-gradient(circle, var(--neon-sky) 0%, transparent 75%);
+  top: 40%;
+  left: -5%;
+  animation: floatAmbientOne 32s infinite ease-in-out reverse;
+  opacity: 0.02; /* Extremely subtle */
+}
+
+/* Custom Slow Spin Animation for Blueprint Indicators */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+/* Shine Sweep Animation effect for premium card hover */
+@keyframes shineSweep {
+  0% { transform: translateX(-150%) skewX(-25deg); }
+  100% { transform: translateX(150%) skewX(-25deg); }
+}
+
+.shine-sweep-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-sweep-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(250, 248, 244, 0.03) 40%,
+    rgba(250, 248, 244, 0.1) 50%,
+    rgba(250, 248, 244, 0.03) 60%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-25deg);
+  pointer-events: none;
+}
+
+.glass-interactive:hover .shine-sweep-element {
+  animation: shineSweep 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom desktop cursor styling */
+@media (pointer: fine) {
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    box-shadow: 0 0 10px var(--color-accent);
+  }
+  
+  .custom-cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(143, 162, 131, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99;
+    transform: translate(-50%, -50%);
+    transition: 
+      width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+      height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+      border-color 0.3s, 
+      background-color 0.3s;
+    backdrop-filter: blur(1px);
+    will-change: transform;
+  }
+
+  /* Active/Hover states of custom cursor toggled via document selectors */
+  body.cursor-active .custom-cursor-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #51D0A1;
+    box-shadow: 0 0 14px #51D0A1;
+  }
+  body.cursor-active .custom-cursor-follower {
+    width: 48px;
+    height: 48px;
+    border-color: rgba(81, 208, 161, 0.6);
+    background-color: rgba(81, 208, 161, 0.05);
+  }
+}
+
+/* Accessibility: Respect motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-one, .ambient-two, .ambient-three {
+    animation: none !important;
+  }
+  .glass-interactive {
+    transition: none !important;
+    transform: none !important;
+  }
+  .glass-interactive:hover {
+    transform: none !important;
+  }
+  .shine-sweep-element {
+    display: none !important;
+  }
+}
+
+/* Liquid Glass Anchor with sophisticated border-gradient and glassy effects */
+.liquid-glass-anchor {
+  position: relative;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01) 75%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 50%;
+  box-shadow: 
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.2),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.6),
+    0 16px 48px rgba(0, 0, 0, 0.45),
+    0 0 60px rgba(81, 208, 161, 0.04);
+}
+
+.liquid-glass-anchor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px; /* Border thickness */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(81, 208, 161, 0.2) 70%, rgba(157, 117, 240, 0.28) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Liquid Glass Navigation with sophisticated border and glassy effects */
+.liquid-glass-nav {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 36px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(81, 208, 161, 0.03) !important;
+}
+
+/* Pillar Grid layout adjustments for mobile to maintain premium ratio */
+@media (max-width: 767px) {
+  .pillar-grid {
+    gap: 1.5rem !important;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    max-width: 90vw !important;
+    margin: 0 auto !important;
+  }
+
+  .pillar-grid .glass-interactive {
+    padding: 1.5rem 1.25rem !important;
+    min-height: 280px !important;
+  }
+
+  .pillar-grid h3 {
+    font-size: 1.25rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .pillar-grid p {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+  }
+  
+  .pillar-grid .eyebrow {
+    font-size: 8px !important;
+  }
+}
+
+

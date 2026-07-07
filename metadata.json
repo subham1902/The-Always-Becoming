@@ -1,0 +1,8 @@
+{
+  "name": "Remix: The Always Becoming",
+  "description": "A knowledge platform for lifelong learning, systems thinking, leadership, and intentional living. Depth over noise. Systems over shortcuts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
