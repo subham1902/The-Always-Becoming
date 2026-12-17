@@ -6,14 +6,14 @@
   [![React 19](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![Motion](https://img.shields.io/badge/Motion-Animated%20UI-F59E0B?style=flat-square)](https://motion.dev/)
-  [![Gemini AI](https://img.shields.io/badge/Gemini%20AI-Google%20GenAI-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 </div>
 
 # The Always Becoming
 
 > *Depth over noise. Systems over shortcuts.*
 
-**The Always Becoming** is an editorial knowledge platform dedicated to lifelong learning, systems thinking, mental models, leadership, and intentional living—built with React 19, TypeScript, Motion, Tailwind CSS v4, and server-side Gemini AI capabilities.
+**The Always Becoming** is an editorial knowledge platform dedicated to lifelong learning, systems thinking, mental models, leadership, and intentional living—built with React 19, TypeScript, Motion, and Tailwind CSS v4.
 
 ---
 
@@ -42,7 +42,6 @@
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS v4, `motion`, `lucide-react`
-- **Backend / AI:** Express, `@google/genai`, `esbuild`
 
 ---
 
@@ -54,15 +53,11 @@
    ```bash
    npm install
    ```
-2. Configure environment variables (copy `.env.example` to `.env.local` or `.env`):
-   ```env
-   GEMINI_API_KEY="your-gemini-api-key"
-   ```
-3. Run the development server (port `3000`):
+2. Run the development server (port `3000`):
    ```bash
    npm run dev
    ```
-4. Type-check and build:
+3. Type-check and build:
    ```bash
    npm run lint
    npm run build
