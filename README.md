@@ -1,5 +1,5 @@
-<div align="center">
-  <img src="assets/banner.jpg" alt="The Always Becoming — Systems Thinking, Mental Models & Intentional Living" width="100%" />
+﻿<div align="center">
+  <img src="assets/banner.jpg" alt="The Always Becoming â€” Systems Thinking, Mental Models & Intentional Living" width="100%" />
 
   <br /><br />
 
@@ -11,15 +11,17 @@
 
 # The Always Becoming
 
+**Live Site:** https://thealwaysbecoming.com
+
 > *Depth over noise. Systems over shortcuts.*
 
-**The Always Becoming** is an editorial knowledge platform dedicated to lifelong learning, systems thinking, mental models, leadership, and intentional living—built with React 19, TypeScript, Motion, and Tailwind CSS v4.
+**The Always Becoming** is an editorial knowledge platform dedicated to lifelong learning, systems thinking, mental models, leadership, and intentional livingâ€”built with React 19, TypeScript, Motion, and Tailwind CSS v4.
 
 ---
 
 ## Editorial Pillars & Experience
 
-- **Foundational Pillars (`PillarGrid` & `content.ts`):** Curated long-form essays across three core themes—**BUILD** (*Systems Beat Motivation*), **THINK** (*The Models That Shape Decisions*: First Principles & Second-Order Thinking), and **CREATE** (*Writing as a Thinking Tool*).
+- **Foundational Pillars (`PillarGrid` & `content.ts`):** Curated long-form essays across three core themesâ€”**BUILD** (*Systems Beat Motivation*), **THINK** (*The Models That Shape Decisions*: First Principles & Second-Order Thinking), and **CREATE** (*Writing as a Thinking Tool*).
 - **Distraction-Free Reading (`ArticleView` & `JournalPreview`):** Clean typographic article reader with reading-time cues, structured essays, and seamless view transitions.
 - **Atmospheric Motion Design (`AuroraBackground`, `CustomCursor`, `BeliefStatements`):** Purposeful animation built with `motion` and custom pointer dynamics.
 - **Reader Engagement (`NewsletterCapture`, `ContactForm`, `AboutPage`):** Integrated editorial about flow, newsletter sign-up, and direct contact modal.
